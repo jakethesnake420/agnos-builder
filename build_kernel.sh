@@ -46,7 +46,7 @@ $DIR/tools/extract_tools.sh
 
 build_kernel() {
   cd agnos-kernel-sdm845
-
+  #make mrproper
   # Build parameters
   ARCH=$(uname -m)
   if [ "$ARCH" != "arm64" ] && [ "$ARCH" != "aarch64" ]; then
@@ -71,8 +71,11 @@ build_kernel() {
   # Load defconfig and build kernel
   echo "-- First make --"
   make $DEFCONFIG O=out
+  make -j$(nproc --all) O=out modules
   echo "-- Second make: $(nproc --all) cores --"
   make -j$(nproc --all) O=out  # Image.gz-dtb
+
+  # cat Image.gz /home/ryley/agnos-builder/agnos-kernel-sdm845/out/arch/arm64/boot/dts/qcom/sdm845-tici.dtb > Image.gz-dtb
 
   # Turn on if you want perf
   # LDFLAGS=-static make -j$(nproc --all) -C tools/perf
@@ -104,6 +107,7 @@ build_kernel() {
   # Copy to output dir
   mkdir -p $OUTPUT_DIR
   mv $BOOT_IMG $OUTPUT_DIR/
+
 }
 
 # Run build_kernel in container
