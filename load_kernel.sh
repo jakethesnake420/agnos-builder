@@ -3,7 +3,7 @@ set -e
 
 cd "$(dirname "$0")"
 
-DEVICE=${DEVICE:-comma-ethernet}
+DEVICE=comma@192.168.1.157
 
 scp output/boot.img $DEVICE:/data/tmp/
 ssh $DEVICE <<EOF
